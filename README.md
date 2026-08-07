@@ -1,2 +1,29 @@
 # east-genomics-variant-explorer.
 East-genomics-variant-explorer UVRF MSt Genomic Medicine Project - University Of Cambridge
+User Guide
+East Genomics Variant Interpretation Support Tool · v2.1 — July 2026
+×
+1
+Select a panel — choose Large panel (253 genes), Medium panel (41 genes), ⊕ Combined to merge both, or 📋 Data Sources for full provenance including exon boundaries, domain annotations, and source databases.
+2
+Expand a gene card — click any gene row to open the interactive lollipop. The chart uses a wider canvas (BASE 1100px) with PecAN-style curved stems, lane stacking up to 22 lanes, and embedded exon + domain tracks that scroll and zoom in perfect alignment with the lollipop.
+3
+Filter by variant type — click Missense / Nonsense / Frameshift / Splice / Inframe Del / Inframe Ins to restrict both the lollipop and table. Variants previously labelled Other are now auto-resolved from the HGVS c. notation via resolveMuttype(). Each type has a distinct colour consistently applied across the lollipop, tooltip, table, and variant card.
+4
+Search for a gene or variant — type in the search box (e.g. TP53, R175H, c.524G>A). The matching gene card auto-opens and scrolls into view. The matched lollipop dot pulses with a blue ring for exactly 10 seconds for clear visual distinction from hotspot (gold) and selected (gold) dots. If no dot is found in the current card, the entire active panel is searched.
+5
+Click a lollipop dot — opens the Variant Card below the lollipop. This shows: the variant label with recurrence count inside the dot; PecAN-style upward-branching cancer-type breakdown (up to 6 branches, each labelled with cancer type and count); an exon snapshot and domain snapshot aligned to the same coordinate scale as the lollipop, with the containing exon and domain highlighted in gold. The variant header shows gene · AA position · exon · domain · specimen count · variant type.
+6
+Hotspot variants — dots with ≥10 occurrences are outlined with a ✨ gold ring and labelled directly on the chart. Gene cards with any hotspot carry a gold border. Hotspot labels fan out above the axis using the same upward branching logic to prevent overlap.
+7
+Zoom & pan the lollipop — use + / − buttons (1.4× steps) to zoom. Drag horizontally to pan. Exon and domain tracks are embedded inside the same SVG as the lollipop — they zoom, pan, and scroll in perfect sync. Use Reset to return to 1×.
+8
+Variant table & export — each expanded gene card shows a sortable table of all variants. Click a row to highlight the corresponding lollipop dot. Use the Export CSV button to download gene-level variant data with resolved mutation types.
+9
+Data quality — junk gene entries (e.g. nan, Tumour, spreadsheet artefacts) are silently filtered at render time by isValidGene(). Raw source data is preserved. See 📋 Data Sources for full provenance of variant calls, exon boundaries (RefSeq/Ensembl GRCh38), and domain annotations (UniProt/Swiss-Prot, PFAM/InterPro).
+10
+WGS & Pan GLH Clinical Trial Targets tabs — the WGS tab shows whole-genome sequencing SNV recurrence counts (205 genes, 1,441 unique variants) using the same lollipop and table interface as Large/Medium panels; these variants are also folded into the ⊕ Combined view. The Pan GLH Clinical Trial Targets tab is a dedicated searchable, sortable table (not a lollipop view) of 1,218 variants classified by NHS Genomic Laboratory Hubs (GLHs) for Phase 2 Clinical Trial targeting, cross-referenced against GENIE and Genomics England 100,000 Genomes cohort counts. Click any column header to sort, use the Gene/Classification dropdowns to filter, or the search bar for free text. Rows marked agg. did not carry a formal TARGET classification in the source file — their classification is derived from the majority GLH vote (see 📋 Data Sources for methodology).
+11
+Whitelist tab — the ✓ Whitelist tab defines the East Genomics Local Variant Reporting Whitelist (2024–2026). All variants were already reported and classified by a clinical scientist — the whitelist is an efficiency tool, not a classification system. Tier 1 — Established (≥10 reports, green dot ring): OS1/OS2-equivalent evidence — resolve with confidence after confirming context. Tier 2 — Provisional (3–9 reports, amber ring): accumulating evidence — verify clinical context matches prior reports. Not yet established (1–2 reports): individual case review recommended via the most appropriate pathway: OncoKB/ClinVar, clinical contextualisation (e.g. KIT exon 11 in GIST = imatinib-actionable regardless of SVIG VUS output), SVIG scoring, or specialist MDT referral. Whitelist entry criteria: ≥3 reports · contextual consistency · no contradicting history · variant type coherence. The whitelist pane shows live summary statistics (unique variants per tier), full sortable variant tables with inferred SVIG OS codes, and a full methodology note including the KIT/GIST case study and data provenance. Each variant card also displays its whitelist badge and recommended pathway. All variants in the dataset were reported and classified by a clinical scientist at time of issue. The whitelist identifies which have been reported with sufficient frequency and contextual consistency to be resolved efficiently in future. Tier 1 — Established (≥10 reports, green ring on dot): OS1/OS2 equivalent evidence. Tier 2 — Provisional (3–9 reports, amber ring): accumulating evidence, verify context. Not yet established (1–2 reports): individual review recommended via the most appropriate pathway — SVIG, OncoKB/ClinVar, clinical contextualisation (e.g. KIT exon 11 in GIST), or specialist MDT. Each variant card displays the whitelist badge and recommended pathway.
+12
+Keyboard & accessibility — press Esc to close the User Guide or any open overlay. The tool is intended for use alongside ClinVar, OncoKB, SVIG guidelines, and ACGS/AMP somatic classification criteria — not as a standalone diagnostic tool.
